@@ -575,6 +575,20 @@
           # bootstrap keys that point iTerm2 at the folder). Generating the file
           # makes it read-only, so iTerm2 can no longer save settings itself --
           # edit iterm2.nix and rebuild instead.
+          # Claude Code rewrites its own settings file (/config, /model, plugin
+          # toggles), so unlike iTerm2 these are symlinked straight into this
+          # checkout rather than into the store: they stay writable, and
+          # whatever Claude changes shows up as a diff here. Claude also
+          # creates a settings file of its own on first run, hence the force.
+          home.file.".claude/settings.json" = {
+            source = config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/claude/settings.json";
+            force = true;
+          };
+          home.file.".claude/CLAUDE.md" = {
+            source = config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/claude/CLAUDE.md";
+            force = true;
+          };
+
           home.file.".config/iterm2/com.googlecode.iterm2.plist".source =
             (pkgs.formats.plist { }).generate
               "com.googlecode.iterm2.plist"
