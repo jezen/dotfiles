@@ -741,8 +741,8 @@
   in
   {
     # Build darwin flake using:
-    # $ darwin-rebuild build --flake .#Jezens-MacBook-Pro
-    darwinConfigurations."Jezens-MacBook-Pro" = nix-darwin.lib.darwinSystem {
+    # $ darwin-rebuild build --flake .#jgt
+    darwinConfigurations.jgt = nix-darwin.lib.darwinSystem {
       modules = [ configuration ];
     };
   };
