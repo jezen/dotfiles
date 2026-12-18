@@ -147,7 +147,7 @@
           catppuccinProcessCompose = pkgs.fetchFromGitHub {
             owner = "catppuccin";
             repo  = "process-compose";
-            rev   = "main";
+            rev   = "b0c48aa07244a8ed6a7d339a9b9265a3b561464d";
             hash  = "sha256-uqJR9OPrlbFVnWvI3vR8iZZyPSD3heI3Eky4aFdT0Qo=";
           };
         in
@@ -247,11 +247,11 @@
                 let
                   vim-syntax-shakespeare = pkgs.vimUtils.buildVimPlugin {
                     pname = "vim-syntax-shakespeare";
-                    version = "master-2025-09-30";
+                    version = "0-unstable-2025-09-30";
                     src = pkgs.fetchFromGitHub {
                       owner = "pbrisbin";
                       repo  = "vim-syntax-shakespeare";
-                      rev   = "master";
+                      rev   = "9d8225811f896194a7ef470e15719dd2e9c7036f";
                       sha256 = "sha256-zAp9eKo8MZkAPI4QfLX60acZm+nyU78mccN8310jVm8=";
                     };
                   };
@@ -627,7 +627,7 @@
                 "${catppuccinProcessCompose}/themes/mocha.yaml";
 
               "nvim/after/syntax/haskell.vim".text = ''
-u               " Highlight SQL inside [sql| ... |] quasiquotes
+                " Highlight SQL inside [sql| ... |] quasiquotes
 
                 if exists("b:current_syntax")
                   let s:save_syntax = b:current_syntax
