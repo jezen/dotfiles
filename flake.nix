@@ -468,6 +468,7 @@
                     set -g @forecast-location Warsaw
                   '';
                 }
+                pkgs.tmuxPlugins.battery
                 {
                   plugin = pkgs.tmuxPlugins.resurrect;
                   extraConfig = ''
@@ -492,7 +493,7 @@
                 set -g window-status-current-format "#[bold]>#I:#{?#{m:*claude*,#{pane_current_command}},#{E:@claude_icon}#[fg=default] #{=/22/…:#{s/^✳ //:#{window_name}}},#{=/24/…:#{window_name}}}<"
                 set -g status-left-length 70
                 set -g status-right-length 90
-                set -g status-right '#{weather} %Y-%m-%d %H:%M'
+                set -g status-right '#{battery_color_charge_fg}#{battery_percentage}#[default] #{weather} %Y-%m-%d %H:%M'
                 set-option -g allow-rename off
                 set-option -g automatic-rename on
                 # Claude Code publishes "<status glyph> <session topic>" as the
@@ -512,7 +513,10 @@
                 bind k select-pane -U
                 bind l select-pane -R
 
+                # Both plugins work by rewriting their placeholders in
+                # status-right, so they have to run after it is set above.
                 run-shell ${pkgs.tmuxPlugins.weather}/share/tmux-plugins/weather/tmux-weather.tmux
+                run-shell ${pkgs.tmuxPlugins.battery}/share/tmux-plugins/battery/battery.tmux
               '';
             };
 
